@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
 import { useTheme } from '@/lib/theme';
 
 /** A centred card for the sign-in and setup screens. */
@@ -8,7 +8,10 @@ export function FormPage({ title, subtitle, children }: { title: string; subtitl
   return (
     <View style={[styles.page, { backgroundColor: t.bg }]}>
       <View style={[styles.card, { backgroundColor: t.card, borderColor: t.line }]}>
-        <Text style={[styles.brand, { color: t.accent }]}>Lifties</Text>
+        <View style={styles.brandRow}>
+          <Image source={require('../../assets/logo.png')} style={styles.logo} resizeMode="contain" accessibilityLabel="Lifties logo" />
+          <Text style={[styles.brand, { color: t.accent }]}>Lifties</Text>
+        </View>
         <Text style={[styles.title, { color: t.text }]}>{title}</Text>
         {subtitle ? <Text style={[styles.subtitle, { color: t.muted }]}>{subtitle}</Text> : null}
         {children}
@@ -60,7 +63,9 @@ export function Message({ text, kind }: { text: string | null; kind: 'error' | '
 const styles = StyleSheet.create({
   page: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 16 },
   card: { width: '100%', maxWidth: 420, padding: 24, borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, gap: 14 },
-  brand: { fontSize: 14, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase' },
+  brandRow: { alignItems: 'center', gap: 4, marginBottom: 4 },
+  logo: { width: 180, height: 146 },
+  brand: { fontSize: 22, fontWeight: '900', letterSpacing: 1.5, textTransform: 'uppercase' },
   title: { fontSize: 24, fontWeight: '800' },
   subtitle: { fontSize: 14, marginTop: -6 },
   label: { fontSize: 13, fontWeight: '600' },

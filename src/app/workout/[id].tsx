@@ -5,7 +5,7 @@ import { DemoCredit, DemoThumb } from '@/components/Demo';
 import { dayTitle, EXERCISES, PROGRAM } from '@/data/program';
 import { useAuth } from '@/lib/auth';
 import { newId, store, useStore, type WorkoutSet } from '@/lib/store';
-import { DAY_COLORS, useTheme, type Theme } from '@/lib/theme';
+import { DAY_COLORS, DONE, useTheme, type Theme } from '@/lib/theme';
 import { formatWeight, parseReps, parseWeight, type Unit } from '@/lib/units';
 import { formatDate, lastTime, setsOf } from '@/lib/workouts';
 
@@ -193,9 +193,9 @@ function SetRow({ workoutId, exerciseId, setNumber, existing, last, targetReps, 
   const onWeight = (v: string) => { setWeight(v); if (isLogged) save(v, reps); };
   const onReps = (v: string) => { setReps(v); if (isLogged) save(weight, v); };
 
-  const inputStyle = [styles.input, { color: t.text, borderColor: isLogged ? '#12B76A' : t.line, backgroundColor: t.bg }];
+  const inputStyle = [styles.input, { color: t.text, borderColor: isLogged ? DONE : t.line, backgroundColor: t.bg }];
   return (
-    <View style={[styles.setRow, isLogged && { backgroundColor: '#12B76A1A' }]}>
+    <View style={[styles.setRow, isLogged && { backgroundColor: '#2E9E5B1F' }]}>
       <Text style={[styles.colSet, { color: t.muted, fontWeight: '700' }]}>{setNumber}</Text>
       <TextInput
         value={weight}
@@ -221,7 +221,7 @@ function SetRow({ workoutId, exerciseId, setNumber, existing, last, targetReps, 
       />
       <Pressable
         onPress={toggle}
-        style={[styles.colCheck, styles.check, { backgroundColor: isLogged ? '#12B76A' : t.bg, borderColor: isLogged ? '#12B76A' : t.line }]}
+        style={[styles.colCheck, styles.check, { backgroundColor: isLogged ? DONE : t.bg, borderColor: isLogged ? DONE : t.line }]}
         accessibilityRole="checkbox"
         accessibilityState={{ checked: isLogged }}
         accessibilityLabel={`Log set ${setNumber}`}

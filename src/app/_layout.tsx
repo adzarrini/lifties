@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ActivityIndicator, Pressable, Text, useColorScheme, View } from 'react-native';
+import { ActivityIndicator, Image, Platform, Pressable, Text, useColorScheme, View } from 'react-native';
 import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SetPassword } from '@/components/auth/SetPassword';
@@ -8,7 +8,18 @@ import { SignIn } from '@/components/auth/SignIn';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { TEST_MODE, USING_LOCAL_DB } from '@/lib/config';
 import { store } from '@/lib/store';
+import { siteUrl } from '@/lib/supabase';
 import { useTheme } from '@/lib/theme';
+
+const LOGO = require('../../assets/logo.png');
+
+// The icon an iPhone uses when the site is added to the home screen (read when you tap Add).
+if (Platform.OS === 'web' && typeof document !== 'undefined') {
+  const link = document.createElement('link');
+  link.rel = 'apple-touch-icon';
+  link.href = `${siteUrl()}apple-touch-icon.png`;
+  document.head.appendChild(link);
+}
 
 export default function Layout() {
   const t = useTheme();
@@ -55,6 +66,12 @@ function Gate() {
         name="index"
         options={{
           title: 'Lifties',
+          headerTitle: () => (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <Image source={LOGO} style={{ width: 44, height: 36 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+              <Text style={{ color: t.text, fontSize: 20, fontWeight: '800' }}>Lifties</Text>
+            </View>
+          ),
           headerRight: () => (
             <Pressable onPress={() => router.push('/settings')} accessibilityLabel="Settings" style={{ paddingHorizontal: 12 }}>
               <Text style={{ color: t.accent, fontWeight: '600' }}>{profile.display_name}</Text>
@@ -79,7 +96,7 @@ function ModeBanner() {
       : null;
   if (!text) return null;
   return (
-    <View style={{ backgroundColor: TEST_MODE ? '#7C3AED' : '#0E9384', paddingVertical: 4 }}>
+    <View style={{ backgroundColor: TEST_MODE ? '#A15C07' : '#0E9384', paddingVertical: 4 }}>
       <Text style={{ color: '#fff', textAlign: 'center', fontSize: 12, fontWeight: '700' }}>{text}</Text>
     </View>
   );

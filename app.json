@@ -11,7 +11,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#140807",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -23,7 +23,7 @@
       "output": "single",
       "name": "Lifties",
       "shortName": "Lifties",
-      "themeColor": "#0B0D12"
+      "themeColor": "#140807"
     },
     "scheme": "lifties",
     "plugins": [
