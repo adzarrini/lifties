@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Button, Field, FormPage, Message } from '@/components/Form';
-import { siteUrl, supabase } from '@/lib/supabase';
+import { linkError, siteUrl, supabase } from '@/lib/supabase';
 
 /** Email and password sign-in, and "forgot password". Accounts are invite-only, so there's no sign-up. */
 export function SignIn() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(linkError);
   const [info, setInfo] = useState<string | null>(null);
   const [forgot, setForgot] = useState(false);
 

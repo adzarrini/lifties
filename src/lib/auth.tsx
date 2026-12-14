@@ -11,7 +11,8 @@ type Auth = {
   session: Session | null;
   /** Null when signed in but not set up yet (first sign-in). */
   profile: Profile | null;
-  /** Arrived from an invite or reset email: ask for a new password before anything else. */
+  /** Arrived from an invite or reset email, or was invited and never chose a password: ask for
+   *  one before anything else. */
   needsPassword: boolean;
   passwordSet: () => void;
   reloadProfile: () => Promise<void>;
@@ -49,6 +50,10 @@ function RealAuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data }) => {
       setSession(data.session);
+      // Opened an invite link but left before choosing a password: without one they could never sign
+      // in anywhere else (like the home-screen app), so ask again.
+      const u = data.session?.user;
+      if (u?.invited_at && !u.user_metadata?.password_set) setNeedsPassword(true);
       await loadProfile(data.session);
       setLoading(false);
     });
