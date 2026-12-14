@@ -13,12 +13,20 @@ import { useTheme } from '@/lib/theme';
 
 const LOGO = require('../../assets/logo.png');
 
-// The icon an iPhone uses when the site is added to the home screen (read when you tap Add).
+// Home-screen app: Add to Home Screen gives an app with this icon and name that opens full screen
+// (iOS reads these when you tap Add).
 if (Platform.OS === 'web' && typeof document !== 'undefined') {
-  const link = document.createElement('link');
-  link.rel = 'apple-touch-icon';
-  link.href = `${siteUrl()}apple-touch-icon.png`;
-  document.head.appendChild(link);
+  const add = (tag: 'link' | 'meta', attrs: Record<string, string>) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    document.head.appendChild(el);
+  };
+  add('link', { rel: 'apple-touch-icon', href: `${siteUrl()}apple-touch-icon.png` });
+  add('link', { rel: 'manifest', href: `${siteUrl()}manifest.json` });
+  add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
+  add('meta', { name: 'mobile-web-app-capable', content: 'yes' });
+  add('meta', { name: 'apple-mobile-web-app-title', content: 'Lifties' });
+  add('meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black' });
 }
 
 export default function Layout() {
