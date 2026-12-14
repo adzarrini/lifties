@@ -1,0 +1,36 @@
+// Generated from data/program.json by scripts/gen-demos.py. Do not edit by hand.
+// Start and end photos of each exercise, from free-exercise-db (public domain).
+import type { ImageSourcePropType } from 'react-native';
+
+export const DEMOS: Record<string, [ImageSourcePropType, ImageSourcePropType]> = {
+  'smith-machine-front-press': [require('../../assets/demos/smith-machine-front-press-0.jpg'), require('../../assets/demos/smith-machine-front-press-1.jpg')],
+  'seated-dumbbell-lateral-raise': [require('../../assets/demos/seated-dumbbell-lateral-raise-0.jpg'), require('../../assets/demos/seated-dumbbell-lateral-raise-1.jpg')],
+  'cable-face-pull': [require('../../assets/demos/cable-face-pull-0.jpg'), require('../../assets/demos/cable-face-pull-1.jpg')],
+  'machine-shoulder-press': [require('../../assets/demos/machine-shoulder-press-0.jpg'), require('../../assets/demos/machine-shoulder-press-1.jpg')],
+  'standing-cable-tricep-pushdown-rope': [require('../../assets/demos/standing-cable-tricep-pushdown-rope-0.jpg'), require('../../assets/demos/standing-cable-tricep-pushdown-rope-1.jpg')],
+  'reverse-grip-tricep-pushdown': [require('../../assets/demos/reverse-grip-tricep-pushdown-0.jpg'), require('../../assets/demos/reverse-grip-tricep-pushdown-1.jpg')],
+  'overhead-dumbbell-tricep-extension': [require('../../assets/demos/overhead-dumbbell-tricep-extension-0.jpg'), require('../../assets/demos/overhead-dumbbell-tricep-extension-1.jpg')],
+  'ab-machine-crunch': [require('../../assets/demos/ab-machine-crunch-0.jpg'), require('../../assets/demos/ab-machine-crunch-1.jpg')],
+  'dumbbell-bench-press': [require('../../assets/demos/dumbbell-bench-press-0.jpg'), require('../../assets/demos/dumbbell-bench-press-1.jpg')],
+  'incline-smith-machine-press': [require('../../assets/demos/incline-smith-machine-press-0.jpg'), require('../../assets/demos/incline-smith-machine-press-1.jpg')],
+  'decline-dumbbell-fly': [require('../../assets/demos/decline-dumbbell-fly-0.jpg'), require('../../assets/demos/decline-dumbbell-fly-1.jpg')],
+  'high-cable-crossover': [require('../../assets/demos/high-cable-crossover-0.jpg'), require('../../assets/demos/high-cable-crossover-1.jpg')],
+  'seated-cable-row': [require('../../assets/demos/seated-cable-row-0.jpg'), require('../../assets/demos/seated-cable-row-1.jpg')],
+  'lat-pulldown-front': [require('../../assets/demos/lat-pulldown-front-0.jpg'), require('../../assets/demos/lat-pulldown-front-1.jpg')],
+  'single-arm-machine-row-h-grip': [require('../../assets/demos/single-arm-machine-row-h-grip-0.jpg'), require('../../assets/demos/single-arm-machine-row-h-grip-1.jpg')],
+  'push-ups': [require('../../assets/demos/push-ups-0.jpg'), require('../../assets/demos/push-ups-1.jpg')],
+  'barbell-bicep-curl': [require('../../assets/demos/barbell-bicep-curl-0.jpg'), require('../../assets/demos/barbell-bicep-curl-1.jpg')],
+  'alternating-dumbbell-curl': [require('../../assets/demos/alternating-dumbbell-curl-0.jpg'), require('../../assets/demos/alternating-dumbbell-curl-1.jpg')],
+  'high-cable-bicep-curl': [require('../../assets/demos/high-cable-bicep-curl-0.jpg'), require('../../assets/demos/high-cable-bicep-curl-1.jpg')],
+  'dumbbell-hammer-curl': [require('../../assets/demos/dumbbell-hammer-curl-0.jpg'), require('../../assets/demos/dumbbell-hammer-curl-1.jpg')],
+  'barbell-front-press': [require('../../assets/demos/barbell-front-press-0.jpg'), require('../../assets/demos/barbell-front-press-1.jpg')],
+  'dumbbell-lateral-raise': [require('../../assets/demos/dumbbell-lateral-raise-0.jpg'), require('../../assets/demos/dumbbell-lateral-raise-1.jpg')],
+  'pull-ups': [require('../../assets/demos/pull-ups-0.jpg'), require('../../assets/demos/pull-ups-1.jpg')],
+  'leg-extension': [require('../../assets/demos/leg-extension-0.jpg'), require('../../assets/demos/leg-extension-1.jpg')],
+  'lying-leg-curl': [require('../../assets/demos/lying-leg-curl-0.jpg'), require('../../assets/demos/lying-leg-curl-1.jpg')],
+  'hip-abductor-machine': [require('../../assets/demos/hip-abductor-machine-0.jpg'), require('../../assets/demos/hip-abductor-machine-1.jpg')],
+  'seated-calf-raise': [require('../../assets/demos/seated-calf-raise-0.jpg'), require('../../assets/demos/seated-calf-raise-1.jpg')],
+  'captain-s-chair-leg-raise': [require('../../assets/demos/captain-s-chair-leg-raise-0.jpg'), require('../../assets/demos/captain-s-chair-leg-raise-1.jpg')],
+  'cable-crunch': [require('../../assets/demos/cable-crunch-0.jpg'), require('../../assets/demos/cable-crunch-1.jpg')],
+  'leg-press': [require('../../assets/demos/leg-press-0.jpg'), require('../../assets/demos/leg-press-1.jpg')],
+};
