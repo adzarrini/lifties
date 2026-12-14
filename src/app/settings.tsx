@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ChangePassword } from '@/components/auth/ChangePassword';
 import { Button, Field, Message } from '@/components/Form';
 import { useAuth } from '@/lib/auth';
 import { TEST_MODE } from '@/lib/config';
@@ -7,7 +8,7 @@ import { store } from '@/lib/store';
 import { supabase } from '@/lib/supabase';
 import { useTheme } from '@/lib/theme';
 
-/** Name, units and sign-out. Export, import and delete account come with milestone 7 (PLAN.md). */
+/** Name, units, password and sign-out. Export, import and delete account come with milestone 7 (PLAN.md). */
 export default function Settings() {
   const t = useTheme();
   const { session, profile, reloadProfile } = useAuth();
@@ -45,6 +46,7 @@ export default function Settings() {
         <Message text={message?.text ?? null} kind={message?.kind ?? 'info'} />
         {changed && <Button title="Save" onPress={save} busy={busy} />}
       </View>
+      {!TEST_MODE && <ChangePassword />}
       <View style={[styles.card, { backgroundColor: t.card, borderColor: t.line }]}>
         <Text style={[styles.h2, { color: t.text }]}>Your data</Text>
         <Text style={{ color: t.muted }}>Only you can see your workouts and body data. They're saved on this device and synced to your account. Export and delete account are coming soon.</Text>
