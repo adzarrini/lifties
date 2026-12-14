@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ActivityIndicator, Pressable, Text, useColorScheme, View } from 'react-native';
 import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -6,6 +7,7 @@ import { Setup } from '@/components/auth/Setup';
 import { SignIn } from '@/components/auth/SignIn';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { TEST_MODE, USING_LOCAL_DB } from '@/lib/config';
+import { store } from '@/lib/store';
 import { useTheme } from '@/lib/theme';
 
 export default function Layout() {
@@ -30,6 +32,13 @@ export default function Layout() {
 function Gate() {
   const t = useTheme();
   const { loading, session, profile, needsPassword } = useAuth();
+  const userId = profile?.user_id;
+  // Load this person's workouts (saved on the device, synced with Supabase) once they're signed in.
+  useEffect(() => {
+    if (!userId) return;
+    store.open(userId, { sync: !TEST_MODE });
+    return () => store.close();
+  }, [userId]);
   if (loading) {
     return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: t.bg }}>
@@ -55,6 +64,7 @@ function Gate() {
       />
       <Stack.Screen name="day/[n]" options={{ title: '' }} />
       <Stack.Screen name="exercise/[slug]" options={{ title: '' }} />
+      <Stack.Screen name="workout/[id]" options={{ title: 'Workout' }} />
       <Stack.Screen name="settings" options={{ title: 'Settings' }} />
     </Stack>
   );
@@ -63,7 +73,7 @@ function Gate() {
 /** A strip at the top when not using the real database, so test data is never mistaken for real. */
 function ModeBanner() {
   const text = TEST_MODE
-    ? 'Testing mode · pretend account · nothing is saved'
+    ? 'Testing mode · pretend account · saved only in this browser'
     : USING_LOCAL_DB
       ? 'Local database · demo data'
       : null;

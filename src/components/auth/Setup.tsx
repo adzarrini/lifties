@@ -25,7 +25,7 @@ export function Setup() {
 
   return (
     <FormPage title="Welcome!" subtitle="Two quick things before your first workout.">
-      <Field label="Your name" value={name} onChangeText={setName} autoComplete="given-name" placeholder="Allee" />
+      <Field label="Your name" value={name} onChangeText={setName} autoComplete="given-name" placeholder="First name" />
       <View style={{ gap: 6 }}>
         <Text style={{ color: t.muted, fontSize: 13, fontWeight: '600' }}>Weights in</Text>
         <View style={styles.segments}>

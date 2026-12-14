@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Button, Field, Message } from '@/components/Form';
 import { useAuth } from '@/lib/auth';
 import { TEST_MODE } from '@/lib/config';
+import { store } from '@/lib/store';
 import { supabase } from '@/lib/supabase';
 import { useTheme } from '@/lib/theme';
 
@@ -46,9 +47,20 @@ export default function Settings() {
       </View>
       <View style={[styles.card, { backgroundColor: t.card, borderColor: t.line }]}>
         <Text style={[styles.h2, { color: t.text }]}>Your data</Text>
-        <Text style={{ color: t.muted }}>Only you can see your workouts and body data. Export and delete account are coming soon.</Text>
+        <Text style={{ color: t.muted }}>Only you can see your workouts and body data. They're saved on this device and synced to your account. Export and delete account are coming soon.</Text>
       </View>
-      {!TEST_MODE && <Button title="Sign out" kind="danger" onPress={() => supabase.auth.signOut()} />}
+      {!TEST_MODE && (
+        <Button
+          title="Sign out"
+          kind="danger"
+          onPress={async () => {
+            // Unsynced sets would be lost, so send them first; then remove this browser's copy.
+            await store.flush();
+            if (profile) store.forget(profile.user_id);
+            await supabase.auth.signOut();
+          }}
+        />
+      )}
     </ScrollView>
   );
 }

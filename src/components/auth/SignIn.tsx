@@ -30,7 +30,7 @@ export function SignIn() {
   return (
     <FormPage
       title={forgot ? 'Reset your password' : 'Sign in'}
-      subtitle={forgot ? "We'll email you a link to choose a new one." : 'Lifties is invite-only. Ask Allee for an invite.'}
+      subtitle={forgot ? "We'll email you a link to choose a new one." : 'Lifties is invite-only. Ask whoever shared it with you for an invite.'}
     >
       <Field label="Email" value={email} onChangeText={setEmail} autoCapitalize="none" autoComplete="email"
         keyboardType="email-address" inputMode="email" placeholder="you@example.com" />
