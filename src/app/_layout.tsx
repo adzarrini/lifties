@@ -1,6 +1,11 @@
-import { useColorScheme } from 'react-native';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { ActivityIndicator, Pressable, Text, useColorScheme, View } from 'react-native';
+import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { SetPassword } from '@/components/auth/SetPassword';
+import { Setup } from '@/components/auth/Setup';
+import { SignIn } from '@/components/auth/SignIn';
+import { AuthProvider, useAuth } from '@/lib/auth';
+import { TEST_MODE, USING_LOCAL_DB } from '@/lib/config';
 import { useTheme } from '@/lib/theme';
 
 export default function Layout() {
@@ -13,11 +18,59 @@ export default function Layout() {
   return (
     <ThemeProvider value={navTheme}>
       <StatusBar style="auto" />
-      <Stack screenOptions={{ contentStyle: { backgroundColor: t.bg }, headerTintColor: t.accent, headerTitleStyle: { color: t.text } }}>
-        <Stack.Screen name="index" options={{ title: 'Lifties' }} />
-        <Stack.Screen name="day/[n]" options={{ title: '' }} />
-        <Stack.Screen name="exercise/[slug]" options={{ title: '' }} />
-      </Stack>
+      <ModeBanner />
+      <AuthProvider>
+        <Gate />
+      </AuthProvider>
     </ThemeProvider>
+  );
+}
+
+/** Signed out → sign in. From an invite or reset link → choose a password. First visit → setup. */
+function Gate() {
+  const t = useTheme();
+  const { loading, session, profile, needsPassword } = useAuth();
+  if (loading) {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: t.bg }}>
+        <ActivityIndicator color={t.accent} />
+      </View>
+    );
+  }
+  if (!session) return <SignIn />;
+  if (needsPassword) return <SetPassword />;
+  if (!profile) return <Setup />;
+  return (
+    <Stack screenOptions={{ contentStyle: { backgroundColor: t.bg }, headerTintColor: t.accent, headerTitleStyle: { color: t.text } }}>
+      <Stack.Screen
+        name="index"
+        options={{
+          title: 'Lifties',
+          headerRight: () => (
+            <Pressable onPress={() => router.push('/settings')} accessibilityLabel="Settings" style={{ paddingHorizontal: 12 }}>
+              <Text style={{ color: t.accent, fontWeight: '600' }}>{profile.display_name}</Text>
+            </Pressable>
+          ),
+        }}
+      />
+      <Stack.Screen name="day/[n]" options={{ title: '' }} />
+      <Stack.Screen name="exercise/[slug]" options={{ title: '' }} />
+      <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+    </Stack>
+  );
+}
+
+/** A strip at the top when not using the real database, so test data is never mistaken for real. */
+function ModeBanner() {
+  const text = TEST_MODE
+    ? 'Testing mode · pretend account · nothing is saved'
+    : USING_LOCAL_DB
+      ? 'Local database · demo data'
+      : null;
+  if (!text) return null;
+  return (
+    <View style={{ backgroundColor: TEST_MODE ? '#7C3AED' : '#0E9384', paddingVertical: 4 }}>
+      <Text style={{ color: '#fff', textAlign: 'center', fontSize: 12, fontWeight: '700' }}>{text}</Text>
+    </View>
   );
 }

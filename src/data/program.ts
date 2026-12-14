@@ -3,19 +3,18 @@ import raw from '../../data/program.json';
 
 export type Exercise = {
   name: string;
-  /** free-exercise-db id the demo photos come from. */
+  /** Animated demo on Angels Model, the program's source (shown from their site, not copied). */
+  gif: string;
+  /** free-exercise-db entry the how-to steps come from, and its name there. */
   demo: string;
-  /** That entry's own name. */
   demoName: string;
-  /** True when the demo is the closest version available rather than this exact exercise. */
-  demoIsClosest: boolean;
   equipment: string;
   primaryMuscles: string[];
   instructions: string[];
 };
 export type ProgramExercise = { exercise: string; sets: number; reps: number };
 export type ProgramDay = { day: number; name: string; exercises: ProgramExercise[] };
-export type Program = { name: string; weeks: number; days: ProgramDay[] };
+export type Program = { name: string; weeks: number; days: ProgramDay[]; /** Where the program comes from. */ source: string };
 
 export const PROGRAM = raw.program as Program;
 export const EXERCISES = raw.exercises as Record<string, Exercise>;

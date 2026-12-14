@@ -23,7 +23,12 @@
   },
   "scripts": {
     "start": "expo start",
-    "web": "expo start --web",
+    "web": "expo start --web --port 8082",
+    "web:test": "EXPO_PUBLIC_TEST_MODE=1 expo start --web --port 8082 --clear",
+    "web:local": "./scripts/web-local.sh",
+    "db:start": "npx supabase start",
+    "db:stop": "npx supabase stop",
+    "db:reset": "npx supabase db reset",
     "typecheck": "tsc --noEmit",
     "deploy:web": "./scripts/deploy-web.sh"
   },

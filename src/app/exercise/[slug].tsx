@@ -15,7 +15,6 @@ export default function ExerciseScreen() {
     <ScrollView contentContainerStyle={styles.page}>
       <Stack.Screen options={{ title: ex.name }} />
       <Demo slug={slug} />
-      {ex.demoIsClosest && <Text style={[styles.note, { color: t.muted }]}>Demo shows the closest version: {ex.demoName}</Text>}
       <Text style={[styles.name, { color: t.text }]}>{ex.name}</Text>
       <Text style={[styles.meta, { color: t.muted }]}>
         {[sets && reps ? `${sets} × ${reps}` : null, ex.primaryMuscles.join(', '), ex.equipment].filter(Boolean).join(' · ')}
@@ -30,14 +29,13 @@ export default function ExerciseScreen() {
           {step}
         </Text>
       ))}
-      <Text style={[styles.credit, { color: t.muted }]}>Demo photos and steps: free-exercise-db (public domain).</Text>
+      <Text style={[styles.credit, { color: t.muted }]}>How-to steps: free-exercise-db (public domain).</Text>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   page: { padding: 16, gap: 10, maxWidth: 640, width: '100%', alignSelf: 'center' },
-  note: { fontSize: 12, fontStyle: 'italic' },
   name: { fontSize: 24, fontWeight: '800', marginTop: 4 },
   meta: { fontSize: 14, textTransform: 'capitalize' },
   video: { alignSelf: 'flex-start', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999 },

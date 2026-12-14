@@ -1,10 +1,10 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Demo } from '@/components/Demo';
+import { DemoCredit, DemoThumb } from '@/components/Demo';
 import { dayTitle, EXERCISES, PROGRAM } from '@/data/program';
 import { useTheme } from '@/lib/theme';
 
-/** One program day: its exercises in order, each with its demo and target sets × reps. */
+/** One program day: its exercises in order, each with its target sets × reps. With a small demo GIF; tap for the full demo and steps. */
 export default function Day() {
   const t = useTheme();
   const { n } = useLocalSearchParams<{ n: string }>();
@@ -23,14 +23,15 @@ export default function Day() {
               style={[styles.row, { backgroundColor: t.card, borderColor: t.line }]}
             >
               <Text style={[styles.num, { color: t.muted }]}>{i + 1}</Text>
-              <Demo slug={pe.exercise} size="small" />
               <View style={{ flex: 1 }}>
                 <Text style={[styles.name, { color: t.text }]}>{ex.name}</Text>
                 <Text style={[styles.target, { color: t.accent }]}>{pe.sets} × {pe.reps}</Text>
               </View>
+              <DemoThumb slug={pe.exercise} />
             </Pressable>
         );
       })}
+      <DemoCredit />
     </ScrollView>
   );
 }

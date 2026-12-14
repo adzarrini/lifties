@@ -1,6 +1,5 @@
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Demo } from '@/components/Demo';
 import { dayTitle, PROGRAM } from '@/data/program';
 import { DAY_COLORS, useTheme } from '@/lib/theme';
 
@@ -25,7 +24,6 @@ export default function Home() {
                 {d.exercises.length} exercises · {d.exercises.reduce((n, e) => n + e.sets, 0)} sets
               </Text>
             </View>
-            <Demo slug={d.exercises[0].exercise} size="small" />
           </Pressable>
       ))}
     </ScrollView>

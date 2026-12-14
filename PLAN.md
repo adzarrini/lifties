@@ -49,21 +49,12 @@ Each exercise has its target sets × reps (mostly 4 × 8–12; core and finisher
 
 ## Exercise demos
 
-**Source: [free-exercise-db](https://github.com/yuhonas/free-exercise-db)** (887 exercises, released into the public domain under the Unlicense).
-- Each exercise has two real gym photos, the start and end position, plus step-by-step instructions.
-- The app alternates the two photos every ~0.8 s, so it plays like a GIF showing the movement. Tap to pause; the instructions are underneath.
-- All 30 exercises have a demo:
-  - **26 match exactly.**
-  - **4 are the closest version available:**
-    - Captain's Chair Leg Raise → Hanging Leg Raise
-    - Single-Arm Machine Row (H-Grip) → Leverage Iso Row
-    - Lat Pulldown (Front) → Wide-Grip Lat Pulldown
-    - High Cable Crossover → Cable Crossover
-- The images (60 JPGs, resized for phones) are copied into the app, so demos load fast and keep working even if the source repo changes.
-- Each exercise also has a **"Watch a video"** link that opens a YouTube search for it, for a real moving demo.
-- A demo can be replaced by your own photos or a GIF later.
-- License note: the database is labelled public domain, but someone has asked the maintainers where the photos originally came from ([issue #12](https://github.com/yuhonas/free-exercise-db/issues/12)). That's fine for a free app among friends; recheck before anything commercial or public.
-- Rejected: ExerciseDB and similar GIF sets. They have true animations, but the GIFs are owned by a third party, or no license is stated.
+**Source: the program's own page on [Angels Model](https://angelsmodel.com/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D9%87-%D8%A8%D8%AF%D9%86%D8%B3%D8%A7%D8%B2%DB%8C/).** It has an animated 3D-anatomy GIF for every exercise, with the worked muscles highlighted. Its first 31 GIFs are this program, in the sheets' order; all 31 were checked against the exercise names.
+- The GIFs belong to Angels Model and carry no license, so they're **shown from their site, not copied** into this public repo. The app credits them with a link back to the program page.
+- Their server allows other sites to show the GIFs (checked). If a GIF fails to load (offline, moved or blocked), the box links to their page instead.
+- How-to steps under each demo come from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (public domain).
+- Each exercise also has a **Watch a video** link: a YouTube search for it.
+- Rejected: free-exercise-db's two-photo demos (harder to follow) and other GIF sets (owned by third parties, or no license stated).
 
 ## Data model (Postgres in Supabase)
 
@@ -140,7 +131,6 @@ Each exercise has its target sets × reps (mostly 4 × 8–12; core and finisher
 1. **Scaffold.**
    - Expo app with web export to GitHub Pages at `/lifties`.
    - Supabase project, schema migration with row-level security, and the program and exercise seed.
-   - The 60 demo images resized and bundled.
 2. **Accounts.** Login, first-time setup, invite-only sign-up, password reset.
 3. **Logging**, with offline saving and sync.
 4. **Calendar.**
