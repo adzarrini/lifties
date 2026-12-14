@@ -1,22 +1,23 @@
 import { useColorScheme } from 'react-native';
 
-// Colours from the logo: red-orange #C94125, red #9E2117, maroon #5B0809, brown-black #2D0204.
+// Neutral backgrounds; highlights in the logo's colours (red-orange #C94125, red #9E2117,
+// maroon #5B0809).
 const light = {
-  bg: '#F7F0EA',
+  bg: '#F2F4F7',
   card: '#FFFFFF',
-  text: '#2A0E0B',
-  muted: '#86675F',
-  line: '#EADBD2',
+  text: '#101828',
+  muted: '#667085',
+  line: '#E4E7EC',
   accent: '#B8361F', // the logo's red-orange, a touch darker so white text on it stays readable
   accentSoft: '#F7E1D9',
 };
 
 const dark: typeof light = {
-  bg: '#140807',
-  card: '#22110E',
-  text: '#F7ECE7',
-  muted: '#B39890',
-  line: '#3B221C',
+  bg: '#0B0D12',
+  card: '#171A21',
+  text: '#F2F4F7',
+  muted: '#98A2B3',
+  line: '#2A2F3A',
   accent: '#E0583A',
   accentSoft: '#3A1A13',
 };
